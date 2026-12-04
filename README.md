@@ -9,7 +9,7 @@
 - 每行用 id 对应两个文件。id 后加 _RGB.npy 得到输入文件名，加 _mask.png 得到人工标注文件名。
 - 训练目标直接取 clear_ratio。人工标注、云量、地点和文件名只用于核对或分析，均不作为模型特征。
 
-两个集合取自 CloudSEN12-high 官方 train 分区。项目按原始文件顺序分段抽样，固定随机种子 20261202，以连续 20 个图块为一批分配集合，并检查同一 ROI（拍摄地点编号）只出现在一个集合。另有 200 个测试图块由评估同学单独保管。请沿用现有划分。
+三个集合取自 CloudSEN12-high 官方 train 分区。项目按原始文件顺序分段抽样，固定随机种子 20261202，以连续 20 个图块为一批分配集合，并检查同一 ROI（拍摄地点编号）只出现在一个集合。另有 200 个测试图块位于 test/，清单为 test.csv，仅用于最终评估，不用于训练或调参。请沿用现有划分。
 
 ## 读取第一张图
 
@@ -20,7 +20,7 @@ import csv
 from pathlib import Path
 import numpy as np
 
-split = "train"  # 验证时改为 "validation"
+split = "train"  # 验证时改为 "validation"，测试时改为 "test"
 with open(f"{split}.csv", encoding="utf-8-sig", newline="") as f:
     samples = list(csv.DictReader(f))
 
